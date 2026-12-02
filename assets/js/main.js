@@ -148,24 +148,45 @@
     const im = new Image(); im.onload = im.onerror = () => listo(); im.src = src; setTimeout(listo, 600);
   });
 
+  // Una sola transición a la vez: cada apertura o cierre cancela la anterior y limpia los nombres,
+  // para que nunca haya dos imágenes con el mismo nombre (eso corta la transición).
+  let tr = null, pedido = 0;
+  const limpiarNombres = () => {
+    document.querySelectorAll('.cert img, .proyecto .foto img').forEach((i) => { i.style.viewTransitionName = ''; });
+  };
+  const transicion = (cambio, alTerminar) => {
+    if (tr) tr.skipTransition();
+    dlg.classList.add('vt');
+    const t = document.startViewTransition(cambio);
+    tr = t;
+    t.ready.catch(() => {});
+    t.updateCallbackDone.catch(() => {});
+    t.finished.finally(() => {
+      if (tr !== t) return;
+      tr = null; dlg.classList.remove('vt');
+      if (alTerminar) alTerminar();
+    });
+  };
+
   async function abrir(boton) {
+    const mio = ++pedido;
     tipo = boton.dataset.galeria; dlg.dataset.tipo = tipo;
     lista = GALERIAS[tipo]; idx = Number(boton.dataset.i || 0); origen = boton;
     const mini = miniatura();
-    if (!conVista() || !mini) { mostrar(); dlg.showModal(); return; }
+    if (!conVista() || !mini || dlg.open) { mostrar(); if (!dlg.open) dlg.showModal(); return; }
     await cargar(lista[idx][0]);
+    if (mio !== pedido || dlg.open) return; // mientras cargaba, se pidió otra cosa
+    limpiarNombres();
     mini.style.viewTransitionName = 'galeria-foto';
-    dlg.classList.add('vt');
-    const t = document.startViewTransition(() => { mini.style.viewTransitionName = ''; mostrar(); dlg.showModal(); });
-    t.finished.finally(() => dlg.classList.remove('vt'));
+    transicion(() => { mini.style.viewTransitionName = ''; mostrar(); if (!dlg.open) dlg.showModal(); });
   }
   function cerrar() {
+    ++pedido; // si una apertura estaba esperando la foto, ya no corre
     if (!dlg.open) return;
     const mini = miniatura();
-    if (!conVista() || !mini) { dlg.close(); return; }
-    dlg.classList.add('vt');
-    const t = document.startViewTransition(() => { dlg.close(); mini.style.viewTransitionName = 'galeria-foto'; });
-    t.finished.finally(() => { mini.style.viewTransitionName = ''; dlg.classList.remove('vt'); });
+    if (!conVista() || !mini) { if (tr) tr.skipTransition(); dlg.close(); return; }
+    limpiarNombres();
+    transicion(() => { dlg.close(); mini.style.viewTransitionName = 'galeria-foto'; }, limpiarNombres);
   }
 
   document.querySelectorAll('[data-galeria]').forEach((b) => b.addEventListener('click', () => abrir(b)));
