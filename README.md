@@ -12,10 +12,19 @@ Es un sitio estático: HTML, CSS y JavaScript, sin dependencias ni paso de compi
 ```
 index.html              La página
 assets/css/estilos.css  Colores, letras y diseño (claro y oscuro)
-assets/js/main.js       Los filtros, el visor de capturas y certificados y el modo oscuro
+assets/js/main.js       Los filtros, el visor, el modo oscuro y el movimiento de la página
 assets/img/             Capturas de los proyectos, la imagen para compartir (og.png) y el ícono
 assets/img/cert/        Los certificados (1400 px de ancho) y en min/ sus miniaturas (640 px)
 ```
+
+## Movimiento
+
+Al abrir, el título se descubre y las capturas de la portada caen sobre la mesa una por una. Con el
+mouse, las capturas se inclinan y la luz las sigue; las tarjetas se iluminan donde está el puntero.
+Al bajar, cada parte aparece, los números cuentan, una línea fina bajo la barra marca el avance y el
+recorrido se dibuja año por año. Los certificados y las capturas del juego crecen desde su miniatura
+al abrirlos. Todo usa lo que trae el navegador (CSS, View Transitions e IntersectionObserver), sin
+librerías. Si el equipo tiene activado «reducir movimiento», la página aparece completa y quieta.
 
 ## Cómo sumar un proyecto
 

@@ -25,6 +25,11 @@
 <script>
   // el tema elegido se aplica antes de pintar, para que no parpadee
   try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch (e) {}
+  // lo que aparece al hacer scroll arranca oculto solo si hay movimiento y main.js responde a tiempo
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('revela');
+    setTimeout(() => { if (!window.revelaLista) document.documentElement.classList.remove('revela'); }, 2500);
+  }
 </script>
 </head>
 <body>
@@ -94,10 +99,10 @@
   </section>
 
   <ul class="numeros" aria-label="En números">
-    <li><b>6</b><span>años de formación</span></li>
-    <li><b>7</b><span>proyectos</span></li>
-    <li><b>8</b><span>cursos con certificado</span></li>
-    <li><b>10</b><span>meses de pasantía</span></li>
+    <li><b aria-hidden="true">6</b><span><span class="vh">6 </span>años de formación</span></li>
+    <li><b aria-hidden="true">7</b><span><span class="vh">7 </span>proyectos</span></li>
+    <li><b aria-hidden="true">8</b><span><span class="vh">8 </span>cursos con certificado</span></li>
+    <li><b aria-hidden="true">10</b><span><span class="vh">10 </span>meses de pasantía</span></li>
   </ul>
 
   <section class="seccion" id="proyectos" aria-labelledby="proyectos-t">
