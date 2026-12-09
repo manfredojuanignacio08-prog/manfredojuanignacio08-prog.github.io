@@ -360,7 +360,7 @@ main { max-width: calc(var(--ancho) + 2 * var(--lado)); margin: 0 auto; padding:
 .tipo { align-self: start; margin-top: 3px; padding-left: var(--e-2); border-left: 3px solid var(--c); }
 .anio-items p { max-width: var(--medida); text-wrap: pretty; }
 .anio-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); }
-.anio-links .link { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--t-chico); }
+.anio-links .link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-chico); }
 .tramo p { color: var(--tinta-2); font-size: var(--t-chico); padding-left: calc(9rem + var(--columna-hueco)); }
 
 @media (prefers-reduced-motion: no-preference) {
