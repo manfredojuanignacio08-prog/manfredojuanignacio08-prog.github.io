@@ -1,0 +1,78 @@
+/* Versión A, «Placa»: tokens. La fuente de cada valor es MASTER.md. */
+:root {
+  color-scheme: light;
+  /* color */
+  --placa: #F1EFE8;
+  --modulo: #FBFAF5;
+  --tinta: #1C2127;
+  --tinta-2: #4E5761;
+  --linea: #D8D3C6;
+  --cobre: #A4511D;
+  --cobre-hondo: #833E12;
+  --cobre-suave: #F3E2D3;
+  --sobre-cobre: #FFFFFF;
+  --led-verde: #1E9E4A;
+  --led-ambar: #D98E04;
+  --led-off: #A3A79F;
+  --cable-web: #2F5FD0;
+  --cable-hard: #D2392B;
+  --cable-ia: #D9A400;
+  --cable-juego: #7A4CC2;
+  --cable-gestion: #2A2E33;
+  /* letra */
+  --f: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --t-nombre: clamp(2.6rem, 6.4vw, 5rem);
+  --t-titulo: clamp(2.2rem, 4.8vw, 3.6rem);
+  --t-h2: clamp(1.6rem, 2.8vw, 2.25rem);
+  --t-h3: 1.25rem;
+  --t-cuerpo: 1.0625rem;
+  --t-chico: .9375rem;
+  --t-etiqueta: .75rem;
+  /* espacio */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px;
+  --e-6: 32px; --e-7: 48px; --e-8: 64px; --e-9: 96px;
+  --ancho: 1180px;
+  --columna-hueco: 24px;
+  --lado: clamp(16px, 4vw, 40px);
+  --medida: 62ch;
+  /* bordes y sombras */
+  --r-1: 4px;
+  --r-2: 6px;
+  --s-1: 0 1px 0 rgba(28, 33, 39, .05), 0 2px 6px rgba(28, 33, 39, .06);
+  --s-2: 0 1px 0 rgba(28, 33, 39, .05), 0 8px 20px -6px rgba(28, 33, 39, .18);
+  --s-3: 0 24px 60px -12px rgba(28, 33, 39, .35);
+  /* el velo detrás del visor y el fondo de las capturas del juego: iguales en claro y oscuro */
+  --velo: rgba(20, 23, 27, .72);
+  --fondo-juego: #0E0F12;
+  /* capas */
+  --z-barra: 20;
+  --z-visor: 50;
+  /* movimiento */
+  --rapido: 120ms;
+  --medio: 200ms;
+  --lento: 320ms;
+  --salida: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --placa: #14171B; --modulo: #1C2026; --tinta: #ECE8DF; --tinta-2: #A9AFB6; --linea: #2E333A;
+    --cobre: #E08A4F; --cobre-hondo: #F0A472; --cobre-suave: #3A2A1F; --sobre-cobre: #1A130D;
+    --led-verde: #3DDC74; --led-ambar: #F5B53A; --led-off: #4C525A;
+    --cable-web: #6C93F0; --cable-hard: #F0675A; --cable-ia: #F2C531; --cable-juego: #A580E8; --cable-gestion: #C9CDD2;
+    --s-1: 0 1px 0 rgba(0, 0, 0, .3), 0 2px 6px rgba(0, 0, 0, .3);
+    --s-2: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 24px -6px rgba(0, 0, 0, .6);
+    --s-3: 0 24px 60px -12px rgba(0, 0, 0, .8);
+  }
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --placa: #14171B; --modulo: #1C2026; --tinta: #ECE8DF; --tinta-2: #A9AFB6; --linea: #2E333A;
+  --cobre: #E08A4F; --cobre-hondo: #F0A472; --cobre-suave: #3A2A1F; --sobre-cobre: #1A130D;
+  --led-verde: #3DDC74; --led-ambar: #F5B53A; --led-off: #4C525A;
+  --cable-web: #6C93F0; --cable-hard: #F0675A; --cable-ia: #F2C531; --cable-juego: #A580E8; --cable-gestion: #C9CDD2;
+  --s-1: 0 1px 0 rgba(0, 0, 0, .3), 0 2px 6px rgba(0, 0, 0, .3);
+  --s-2: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 24px -6px rgba(0, 0, 0, .6);
+  --s-3: 0 24px 60px -12px rgba(0, 0, 0, .8);
+}

@@ -31,19 +31,19 @@
       const ok = f === 'todos' || it.dataset.cat.split(' ').includes(f);
       it.hidden = !ok; if (ok) visibles++;
     });
-    vacio.hidden = visibles > 0;
-    grilla.classList.toggle('filtrada', f !== 'todos');
+    if (vacio) vacio.hidden = visibles > 0;
+    if (grilla) grilla.classList.toggle('filtrada', f !== 'todos');
   }));
 
   /* ── cada parte se apoya al aparecer ──
      Solo si el encabezado marcó la página con .revela (hay movimiento y IntersectionObserver).
-     Lo que entra junto se escalona de a 70 ms, hasta cinco pasos. */
+     Lo que entra junto se escalona de a un paso (80 ms), hasta cinco pasos. */
   if (raiz.classList.contains('revela')) {
     const io = new IntersectionObserver((entradas) => {
       let k = 0;
       for (const e of entradas) {
         if (!e.isIntersecting) continue;
-        e.target.style.setProperty('--retardo', `${Math.min(k++, 5) * 70}ms`);
+        e.target.style.setProperty('--retardo', `calc(var(--paso) * ${Math.min(k++, 5)})`);
         e.target.classList.add('visto');
         io.unobserve(e.target);
       }
@@ -70,6 +70,48 @@
       requestAnimationFrame(paso);
     }, { threshold: 0.4 });
     io.observe(document.querySelector('.numeros'));
+  }
+
+  /* ── recorrido: el año grande queda fijo al costado y cambia al pasar al siguiente;
+     debajo se suman los proyectos, cursos y meses de pasantía hasta ese año.
+     Sin movimiento o sin IntersectionObserver, cada año muestra sus totales en el lugar. ── */
+  const recorrido = document.querySelector('.recorrido-b');
+  if (recorrido && movimiento.matches && 'IntersectionObserver' in window) {
+    recorrido.classList.add('con-fijo');
+    const fijo = recorrido.querySelector('.anio-fijo b');
+    const dds = [...recorrido.querySelectorAll('.anio-fijo dd')];
+    const anios = [...recorrido.querySelectorAll('.anio[data-anio]')];
+    let actual = null;
+    const contar = (dd, hasta) => {
+      const desde = Number(dd.textContent);
+      if (desde === hasta) return;
+      const t0 = performance.now();
+      const paso = (t) => {
+        const k = Math.min(1, (t - t0) / 600);
+        dd.textContent = String(Math.round(desde + (hasta - desde) * (1 - (1 - k) ** 3)));
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    const poner = (li) => {
+      if (li === actual) return;
+      actual = li;
+      // el año sale (300 ms) y, cuando terminó de salir, entra el nuevo
+      let hecho = false;
+      const entrar = () => {
+        if (hecho) return; hecho = true;
+        fijo.textContent = li.dataset.anio; fijo.classList.remove('cambia');
+      };
+      fijo.classList.add('cambia');
+      fijo.addEventListener('transitionend', entrar, { once: true });
+      fijo.addEventListener('transitioncancel', entrar, { once: true });
+      dds.forEach((dd) => contar(dd, Number(li.dataset[dd.dataset.total])));
+    };
+    const io = new IntersectionObserver((entradas) => {
+      const visibles = entradas.filter((e) => e.isIntersecting).map((e) => e.target);
+      if (visibles.length) poner(visibles[visibles.length - 1]);
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    anios.forEach((li) => io.observe(li));
   }
 
   /* ── la portada sigue al mouse ──
@@ -112,92 +154,89 @@
     }, { passive: true });
   }
 
-  /* ── visor: capturas del juego y certificados ── */
-  const certs = [...document.querySelectorAll('.cert')];
-  const GALERIAS = {
-    jade: [
-      ['assets/img/jade-2.jpg', 'Pelea contra un jefe mientras las torres cuidan el palacio.'],
-      ['assets/img/jade-3.jpg', 'Al subir de nivel se elige una mejora entre tres.'],
-      ['assets/img/jade-4.jpg', 'El mapa del Reino Celestial, una de las tres dimensiones del juego.'],
-      ['assets/img/jade-5.jpg', 'En el Templo de los Ancestros, los Méritos mejoran a los héroes para siempre.'],
-      ['assets/img/jade-1.jpg', 'La Biblioteca cuenta la historia de cada héroe, demonio y jefe.'],
-    ],
-    // el texto de cada certificado sale de su tarjeta, para no escribirlo dos veces
-    cert: certs.map((b) => {
-      const src = b.querySelector('img').getAttribute('src').replace('/min/', '/');
-      const t = b.querySelector('.cert-txt');
-      return [src, `${t.querySelector('b').textContent}. ${t.querySelector('span').textContent}, ${t.querySelector('small').textContent.toLowerCase()}.`];
-    }),
-  };
+  /* ── visor: capturas y certificados (solo en las páginas que lo tienen) ── */
   const dlg = document.getElementById('galeria');
-  const img = document.getElementById('galeria-img');
-  const txt = document.getElementById('galeria-txt');
-  const num = document.getElementById('galeria-n');
-  let lista = [], idx = 0, tipo = '', origen = null;
-  const mostrar = () => {
-    const [src, desc] = lista[idx];
-    img.src = src; img.alt = desc; txt.textContent = desc; num.textContent = `${idx + 1} de ${lista.length}`;
-  };
-  // la miniatura desde la que crece la foto: el certificado que se está viendo, o la portada del juego
-  const miniatura = () => (tipo === 'cert'
-    ? certs[idx] && certs[idx].querySelector('img')
-    : origen && origen.closest('.proyecto') && origen.closest('.proyecto').querySelector('.foto img'));
-  const conVista = () => typeof document.startViewTransition === 'function' && movimiento.matches;
-  // la foto grande se carga antes de la transición, para que no crezca un cuadro vacío
-  const cargar = (src) => new Promise((listo) => {
-    const im = new Image(); im.onload = im.onerror = () => listo(); im.src = src; setTimeout(listo, 600);
-  });
-
-  // Una sola transición a la vez: cada apertura o cierre cancela la anterior y limpia los nombres,
-  // para que nunca haya dos imágenes con el mismo nombre (eso corta la transición).
-  let tr = null, pedido = 0;
-  const limpiarNombres = () => {
-    document.querySelectorAll('.cert img, .proyecto .foto img').forEach((i) => { i.style.viewTransitionName = ''; });
-  };
-  const transicion = (cambio, alTerminar) => {
-    if (tr) tr.skipTransition();
-    dlg.classList.add('vt');
-    const t = document.startViewTransition(cambio);
-    tr = t;
-    t.ready.catch(() => {});
-    t.updateCallbackDone.catch(() => {});
-    t.finished.finally(() => {
-      if (tr !== t) return;
-      tr = null; dlg.classList.remove('vt');
-      if (alTerminar) alTerminar();
+  if (dlg) {
+    const certs = [...document.querySelectorAll('.cert')];
+    // las capturas de cada página vienen en un JSON; el texto de cada certificado sale de su tarjeta
+    const datos = document.getElementById('galeria-datos');
+    const GALERIAS = {
+      ...(datos ? JSON.parse(datos.textContent) : {}),
+      cert: certs.map((b) => {
+        const src = b.querySelector('img').getAttribute('src').replace('/min/', '/');
+        const t = b.querySelector('.cert-txt');
+        return [src, `${t.querySelector('b').textContent}. ${t.querySelector('span').textContent}, ${t.querySelector('small').textContent.toLowerCase()}.`];
+      }),
+    };
+    const img = document.getElementById('galeria-img');
+    const txt = document.getElementById('galeria-txt');
+    const num = document.getElementById('galeria-n');
+    let lista = [], idx = 0, tipo = '', origen = null;
+    const mostrar = () => {
+      const [src, desc] = lista[idx];
+      img.src = src; img.alt = desc; txt.textContent = desc; num.textContent = `${idx + 1} de ${lista.length}`;
+    };
+    // la miniatura desde la que crece la foto: el certificado que se está viendo, o la portada del juego
+    const miniatura = () => (tipo === 'cert'
+      ? certs[idx] && certs[idx].querySelector('img')
+      : document.querySelectorAll(`[data-galeria="${tipo}"] img`)[idx] || (origen && origen.querySelector('img')));
+    const conVista = () => typeof document.startViewTransition === 'function' && movimiento.matches;
+    // la foto grande se carga antes de la transición, para que no crezca un cuadro vacío
+    const cargar = (src) => new Promise((listo) => {
+      const im = new Image(); im.onload = im.onerror = () => listo(); im.src = src; setTimeout(listo, 600);
     });
-  };
 
-  async function abrir(boton) {
-    const mio = ++pedido;
-    tipo = boton.dataset.galeria; dlg.dataset.tipo = tipo;
-    lista = GALERIAS[tipo]; idx = Number(boton.dataset.i || 0); origen = boton;
-    const mini = miniatura();
-    if (!conVista() || !mini || dlg.open) { mostrar(); if (!dlg.open) dlg.showModal(); return; }
-    await cargar(lista[idx][0]);
-    if (mio !== pedido || dlg.open) return; // mientras cargaba, se pidió otra cosa
-    limpiarNombres();
-    mini.style.viewTransitionName = 'galeria-foto';
-    transicion(() => { mini.style.viewTransitionName = ''; mostrar(); if (!dlg.open) dlg.showModal(); });
-  }
-  function cerrar() {
-    ++pedido; // si una apertura estaba esperando la foto, ya no corre
-    if (!dlg.open) return;
-    const mini = miniatura();
-    if (!conVista() || !mini) { if (tr) tr.skipTransition(); dlg.close(); return; }
-    limpiarNombres();
-    transicion(() => { dlg.close(); mini.style.viewTransitionName = 'galeria-foto'; }, limpiarNombres);
-  }
+    // Una sola transición a la vez: cada apertura o cierre cancela la anterior y limpia los nombres,
+    // para que nunca haya dos imágenes con el mismo nombre (eso corta la transición).
+    let tr = null, pedido = 0;
+    const limpiarNombres = () => {
+      document.querySelectorAll('.cert img, [data-galeria] img').forEach((i) => { i.style.viewTransitionName = ''; });
+    };
+    const transicion = (cambio, alTerminar) => {
+      if (tr) tr.skipTransition();
+      dlg.classList.add('vt');
+      const t = document.startViewTransition(cambio);
+      tr = t;
+      t.ready.catch(() => {});
+      t.updateCallbackDone.catch(() => {});
+      t.finished.finally(() => {
+        if (tr !== t) return;
+        tr = null; dlg.classList.remove('vt');
+        if (alTerminar) alTerminar();
+      });
+    };
 
-  document.querySelectorAll('[data-galeria]').forEach((b) => b.addEventListener('click', () => abrir(b)));
-  document.getElementById('galeria-ant').addEventListener('click', () => { idx = (idx - 1 + lista.length) % lista.length; mostrar(); });
-  document.getElementById('galeria-sig').addEventListener('click', () => { idx = (idx + 1) % lista.length; mostrar(); });
-  document.getElementById('galeria-cerrar').addEventListener('click', cerrar);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) cerrar(); });
-  dlg.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
-  dlg.addEventListener('close', () => { if (origen) origen.focus({ preventScroll: true }); });
-  dlg.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') document.getElementById('galeria-sig').click();
-    if (e.key === 'ArrowLeft') document.getElementById('galeria-ant').click();
-  });
+    async function abrir(boton) {
+      const mio = ++pedido;
+      tipo = boton.dataset.galeria; dlg.dataset.tipo = tipo;
+      lista = GALERIAS[tipo]; idx = Number(boton.dataset.i || 0); origen = boton;
+      const mini = miniatura();
+      if (!conVista() || !mini || dlg.open) { mostrar(); if (!dlg.open) dlg.showModal(); return; }
+      await cargar(lista[idx][0]);
+      if (mio !== pedido || dlg.open) return; // mientras cargaba, se pidió otra cosa
+      limpiarNombres();
+      mini.style.viewTransitionName = 'galeria-foto';
+      transicion(() => { mini.style.viewTransitionName = ''; mostrar(); if (!dlg.open) dlg.showModal(); });
+    }
+    function cerrar() {
+      ++pedido; // si una apertura estaba esperando la foto, ya no corre
+      if (!dlg.open) return;
+      const mini = miniatura();
+      if (!conVista() || !mini) { if (tr) tr.skipTransition(); dlg.close(); return; }
+      limpiarNombres();
+      transicion(() => { dlg.close(); mini.style.viewTransitionName = 'galeria-foto'; }, limpiarNombres);
+    }
+
+    document.querySelectorAll('[data-galeria]').forEach((b) => b.addEventListener('click', () => abrir(b)));
+    document.getElementById('galeria-ant').addEventListener('click', () => { idx = (idx - 1 + lista.length) % lista.length; mostrar(); });
+    document.getElementById('galeria-sig').addEventListener('click', () => { idx = (idx + 1) % lista.length; mostrar(); });
+    document.getElementById('galeria-cerrar').addEventListener('click', cerrar);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) cerrar(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+    dlg.addEventListener('close', () => { if (origen) origen.focus({ preventScroll: true }); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') document.getElementById('galeria-sig').click();
+      if (e.key === 'ArrowLeft') document.getElementById('galeria-ant').click();
+    });
+  }
 })();

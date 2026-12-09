@@ -124,7 +124,7 @@ i { font-style: normal; }
   background: var(--acento); color: var(--sobre-acento);
   font-weight: 600; font-size: .98rem; text-decoration: none; white-space: nowrap;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 8px 20px -10px color-mix(in srgb, var(--acento) 80%, transparent);
-  transition: background-color .15s ease;
+  transition: background-color var(--d-1) ease;
 }
 .boton:hover { background: var(--acento-hondo); }
 .boton svg { width: 1.05rem; height: 1.05rem; }
@@ -325,7 +325,7 @@ button.foto { display: block; }
   padding: .5rem; border: 1px solid var(--linea); border-radius: 18px;
   background: var(--tarjeta); box-shadow: var(--sombra-suave);
   text-align: left;
-  transition: border-color .15s ease;
+  transition: border-color var(--d-1) ease;
 }
 .cert:hover { border-color: color-mix(in srgb, var(--acento) 40%, transparent); }
 .cert-img {
@@ -383,14 +383,14 @@ button.foto { display: block; }
 .galeria {
   width: min(1100px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 20px; background: #16181d; color: #e8e7e2; overflow: hidden;
   opacity: 0;
-  transition: opacity .15s ease-out, display .15s, overlay .15s;
+  transition: opacity var(--d-1) ease-out, display var(--d-1), overlay var(--d-1);
   transition-behavior: allow-discrete;
 }
 .galeria[open] { opacity: 1; }
 @starting-style { .galeria[open] { opacity: 0; } }
 .galeria::backdrop {
   background: rgba(21, 23, 28, 0); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  transition: background-color .25s ease-out, display .25s, overlay .25s;
+  transition: background-color var(--d-2) ease-out, display var(--d-2), overlay var(--d-2);
   transition-behavior: allow-discrete;
 }
 .galeria[open]::backdrop { background: rgba(21, 23, 28, .72); }
@@ -483,7 +483,11 @@ button.foto { display: block; }
    mesa una por una; las capturas y la luz siguen al mouse; cada parte se apoya al aparecer, los
    números cuentan, el recorrido se dibuja al bajar y los certificados crecen desde su miniatura.
    Con «reducir movimiento» todo queda quieto y visible. */
-:root { --entrar: cubic-bezier(.2, .8, .2, 1); --rebote: cubic-bezier(.34, 1.3, .5, 1); }
+:root {
+  --entrar: cubic-bezier(.2, .8, .2, 1); --rebote: cubic-bezier(.34, 1.3, .5, 1);
+  /* cuatro duraciones y un paso para escalonar (ver MASTER.md) */
+  --d-1: 150ms; --d-2: 300ms; --d-3: 600ms; --d-4: 900ms; --paso: 80ms;
+}
 
 /* la línea de progreso, al pie de la barra (oculta si el navegador no la puede atar al scroll) */
 .barra-in { position: relative; }
@@ -513,13 +517,13 @@ button.foto { display: block; }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-composite: intersect;
-  opacity: 0; transition: opacity .4s ease-out;
+  opacity: 0; transition: opacity var(--d-2) ease-out;
 }
 .mesa.activa::before { opacity: 1; }
 .mesa-c::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(90% 70% at var(--lx, 50%) var(--ly, 0%), rgba(255, 255, 255, .22), transparent 60%);
-  opacity: 0; transition: opacity .4s ease-out;
+  opacity: 0; transition: opacity var(--d-2) ease-out;
 }
 .mesa.activa .mesa-c::after { opacity: 1; }
 .mesa-c i { z-index: 1; }
@@ -530,7 +534,7 @@ button.foto { display: block; }
   :is(.proyecto, .cert, .estudio, .contacto-links a)::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--acento) 12%, transparent), transparent 70%);
-    opacity: 0; transition: opacity .25s ease-out;
+    opacity: 0; transition: opacity var(--d-2) ease-out;
   }
   :is(.proyecto, .cert, .estudio, .contacto-links a):hover::after { opacity: 1; }
 }
@@ -539,18 +543,18 @@ button.foto { display: block; }
   html { scroll-behavior: smooth; }
 
   /* la portada: el título se descubre de izquierda a derecha y el resto se apoya, escalonado */
-  .portada-texto > * { animation: apoyar 650ms var(--entrar) both; }
-  .portada-texto > h1 { animation: descubrir 900ms var(--entrar) 80ms both; }
-  .portada-texto > :nth-child(3) { animation-delay: 240ms; }
-  .portada-texto > :nth-child(4) { animation-delay: 320ms; }
-  .portada-texto > :nth-child(5) { animation-delay: 400ms; }
-  .portada-texto > :nth-child(6) { animation-delay: 480ms; }
+  .portada-texto > * { animation: apoyar var(--d-3) var(--entrar) both; }
+  .portada-texto > h1 { animation: descubrir var(--d-4) var(--entrar) var(--paso) both; }
+  .portada-texto > :nth-child(3) { animation-delay: calc(var(--paso) * 3); }
+  .portada-texto > :nth-child(4) { animation-delay: calc(var(--paso) * 4); }
+  .portada-texto > :nth-child(5) { animation-delay: calc(var(--paso) * 5); }
+  .portada-texto > :nth-child(6) { animation-delay: calc(var(--paso) * 6); }
   /* las capturas caen sobre la mesa una por una, con un pequeño rebote */
-  .mesa-c { animation: repartir 820ms var(--rebote) both; }
-  .m1 { --dx: -150px; --r0: -12deg; animation-delay: 150ms; }
-  .m2 { --dx: 150px; --r0: 14deg; animation-delay: 260ms; }
-  .m3 { --dx: -130px; --r0: -10deg; animation-delay: 370ms; }
-  .m4 { --dx: 140px; --r0: 12deg; animation-delay: 480ms; }
+  .mesa-c { animation: repartir var(--d-4) var(--rebote) both; }
+  .m1 { --dx: -150px; --r0: -12deg; animation-delay: calc(var(--paso) * 2); }
+  .m2 { --dx: 150px; --r0: 14deg; animation-delay: calc(var(--paso) * 3); }
+  .m3 { --dx: -130px; --r0: -10deg; animation-delay: calc(var(--paso) * 5); }
+  .m4 { --dx: 140px; --r0: 12deg; animation-delay: calc(var(--paso) * 6); }
   /* en pantallas angostas caen desde arriba, sin salirse por los costados */
   @media (max-width: 980px) {
     .mesa-c { --dx: 0px; }
@@ -561,10 +565,10 @@ button.foto { display: block; }
   /* cada parte de la página se apoya al aparecer (main.js agrega .visto) */
   .revela :is(.numeros, .seccion-cabeza, .filtros, .grilla > .proyecto, .estudio, .sub-t, .certs > li, .anio, .sabe > div, .idiomas, .contacto-links > li) { opacity: 0; }
   .revela :is(.numeros, .seccion-cabeza, .filtros, .grilla > .proyecto, .estudio, .sub-t, .certs > li, .anio, .sabe > div, .idiomas, .contacto-links > li).visto {
-    animation: subir 600ms var(--entrar) var(--retardo, 0ms) both;
+    animation: subir var(--d-3) var(--entrar) var(--retardo, 0ms) both;
   }
   .revela .seccion-cabeza h2 { clip-path: inset(-.2em 100% -.3em -.2em); }
-  .revela .seccion-cabeza.visto h2 { animation: descubrir 900ms var(--entrar) 100ms both; }
+  .revela .seccion-cabeza.visto h2 { animation: descubrir var(--d-4) var(--entrar) var(--paso) both; }
 
   @keyframes apoyar { from { opacity: 0; translate: 0 18px; } }
   @keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -573,9 +577,9 @@ button.foto { display: block; }
 
   /* bajo el mouse: la foto se acerca y el certificado se levanta un poco */
   @media (hover: hover) and (pointer: fine) {
-    .foto img { transition: scale .5s var(--entrar); }
+    .foto img { transition: scale var(--d-3) var(--entrar); }
     .proyecto:hover .foto img { scale: 1.025; }
-    .cert { transition: border-color .15s ease, translate .25s var(--entrar); }
+    .cert { transition: border-color var(--d-1) ease, translate var(--d-2) var(--entrar); }
     .cert:hover { translate: 0 -2px; }
   }
 
@@ -592,9 +596,9 @@ button.foto { display: block; }
   }
 
   /* el visor entra con una escala corta; con transición de vista, la foto crece desde su miniatura */
-  .galeria { scale: .97; transition: opacity .25s ease-out, scale .25s var(--entrar), display .25s, overlay .25s; transition-behavior: allow-discrete; }
+  .galeria { scale: .97; transition: opacity var(--d-2) ease-out, scale var(--d-2) var(--entrar), display var(--d-2), overlay var(--d-2); transition-behavior: allow-discrete; }
   .galeria[open] { scale: 1; }
   @starting-style { .galeria[open] { scale: .97; } }
-  ::view-transition-group(galeria-foto) { animation-duration: 450ms; animation-timing-function: var(--entrar); }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
+  ::view-transition-group(galeria-foto) { animation-duration: var(--d-2); animation-timing-function: var(--entrar); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--d-2); }
 }
