@@ -242,7 +242,7 @@ export const proyectos = [
     cats: ['ia'],
     cable: 'ia',
     corto: 'Chat con modelos abiertos',
-    resumen: 'Un chat en Python que conversa con modelos de lenguaje abiertos, como Llama, a través de la API de Groq. El modelo se elige desde la barra lateral.',
+    resumen: 'Un chat en Python que conversa con modelos de lenguaje abiertos, como GPT-OSS, a través de la API de Groq. El modelo se elige desde la barra lateral.',
     texto: [
       'Un chat en Python hecho con Streamlit que conversa con modelos de lenguaje abiertos a través de la API de Groq. El modelo se elige desde la barra lateral y la respuesta aparece mientras se escribe.',
       'La conversación queda guardada mientras dura la sesión.',
@@ -255,7 +255,7 @@ export const proyectos = [
     links: [{ texto: 'Ver el código', url: 'https://github.com/manfredojuanignacio08-prog/Chatbot', principal: true, github: true }],
     img: null,
     // fragmento real de main.py, para mostrar en lugar de una captura
-    codigo: ['MODELOS = [', '  "llama-3.1-8b-instant",', '  "openai/gpt-oss-20b",', ']', '', 'st.sidebar.selectbox("Elegí el modelo",', '                     options=MODELOS)'],
+    codigo: ['MODELOS = [', '  "openai/gpt-oss-20b",', '  "openai/gpt-oss-120b",', ']', '', 'st.sidebar.selectbox("Elegí el modelo",', '                     options=MODELOS)'],
     capturas: [],
   },
   {
