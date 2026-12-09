@@ -32,5 +32,6 @@ activado, las páginas aparecen completas y quietas.
 GitHub Pages publica la rama `main` tal como está (el archivo `.nojekyll` evita el paso de
 Jekyll). En **Settings → Pages** la fuente es *Deploy from a branch*, `main`, carpeta `/ (root)`.
 
-Por ahora el sitio se ve solo con el link: cada página lleva `<meta name="robots" content="noindex,
-nofollow">` para que Google y los demás buscadores no la muestren.
+El sitio puede aparecer en Google y en los demás buscadores: `robots.txt` los deja pasar y les
+indica el mapa del sitio (`sitemap.xml`). No está dado de alta en Google Search Console.
+Las páginas de `b/` son solo redirecciones y no se indexan.
