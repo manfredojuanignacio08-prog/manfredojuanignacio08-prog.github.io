@@ -71,3 +71,7 @@ aparecen completas y quietas.
 
 GitHub Pages publica la rama `main` tal como está (el archivo `.nojekyll` evita el paso de
 Jekyll). En **Settings → Pages** la fuente es *Deploy from a branch*, `main`, carpeta `/ (root)`.
+
+Por ahora el sitio se ve solo con el link: cada página lleva `<meta name="robots" content="noindex,
+nofollow">` para que Google y los demás buscadores no la muestren. Para volver a aparecer en
+buscadores, borrar esa línea de `metas()` en `_armado/comun.mjs` y volver a armar el sitio.

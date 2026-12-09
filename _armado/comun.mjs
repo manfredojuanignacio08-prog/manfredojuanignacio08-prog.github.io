@@ -36,6 +36,7 @@ export function metas({ titulo, descripcion, canonica, imagen, colorClaro, color
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(titulo)}</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="${esc(descripcion)}">
 <meta name="theme-color" content="${colorClaro}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${colorOscuro}" media="(prefers-color-scheme: dark)">
