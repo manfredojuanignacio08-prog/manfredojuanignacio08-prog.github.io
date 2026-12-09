@@ -249,10 +249,13 @@ export const proyectos = [
     ],
     tiene: ['Elegir el modelo desde la barra lateral', 'Respuestas que llegan mientras se escriben', 'Historial de la conversación'],
     tec: ['Python', 'Streamlit', 'Groq'],
-    estado: 'Terminado',
-    host: 'Código en GitHub',
-    url: 'https://github.com/manfredojuanignacio08-prog/Chatbot',
-    links: [{ texto: 'Ver el código', url: 'https://github.com/manfredojuanignacio08-prog/Chatbot', principal: true, github: true }],
+    estado: 'Andando en línea',
+    host: 'quantumchat.streamlit.app',
+    url: 'https://quantumchat.streamlit.app/',
+    links: [
+      { texto: 'Abrir Quantum', url: 'https://quantumchat.streamlit.app/', principal: true },
+      { texto: 'Ver el código', url: 'https://github.com/manfredojuanignacio08-prog/Chatbot', github: true },
+    ],
     img: null,
     // fragmento real de main.py, para mostrar en lugar de una captura
     codigo: ['MODELOS = [', '  "openai/gpt-oss-20b",', '  "openai/gpt-oss-120b",', ']', '', 'st.sidebar.selectbox("Elegí el modelo",', '                     options=MODELOS)'],
