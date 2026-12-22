@@ -9,6 +9,7 @@ pasantía, mi recorrido desde 2020 y cómo contactarme. Es un sitio estático: H
 JavaScript, sin dependencias.
 
 Páginas: Inicio, Proyectos (con filtros), una página por proyecto, Recorrido y Formación.
+Cada proyecto enlaza a su propio mapa en https://mapas.probalo.workers.dev/
 
 ## Cómo está hecho
 

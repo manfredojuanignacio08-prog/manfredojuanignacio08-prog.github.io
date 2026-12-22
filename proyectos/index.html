@@ -74,20 +74,20 @@
 
     <div class="filtros" role="group" aria-label="Filtrar proyectos">
       <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos <span>8</span></button>
-      <button type="button" class="filtro" data-filtro="web" aria-pressed="false">Apps web <span>4</span></button>
+      <button type="button" class="filtro" data-filtro="web" aria-pressed="false">Apps web <span>5</span></button>
       <button type="button" class="filtro" data-filtro="hardware" aria-pressed="false">Hardware e IoT <span>2</span></button>
       <button type="button" class="filtro" data-filtro="juegos" aria-pressed="false">Juegos <span>1</span></button>
-      <button type="button" class="filtro" data-filtro="ia" aria-pressed="false">Inteligencia artificial <span>2</span></button>
+      <button type="button" class="filtro" data-filtro="ia" aria-pressed="false">Inteligencia artificial <span>3</span></button>
       <button type="button" class="filtro" data-filtro="gestion" aria-pressed="false">Gestión <span>2</span></button>
     </div>
 
     <div class="grilla">
       <article class="proyecto grande" data-cat="web ia">
-        <a class="foto" href="../proyectos/a-punto/" tabindex="-1" aria-hidden="true"><img src="../assets/img/a-punto.jpg" width="960" height="600" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-a-punto"></a>
+        <a class="foto" href="../proyectos/a-punto/" tabindex="-1" aria-hidden="true"><img src="../assets/img/a-punto.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-a-punto"></a>
         <div class="proyecto-cuerpo">
           <p class="meta">App web, 2026</p>
           <h3><a class="proyecto-link" href="../proyectos/a-punto/">A Punto</a></h3>
-          <p>Timers de cocina con alarma y un recetario argentino de 52 recetas con fotos, para cocinar paso a paso con las porciones que necesites.</p>
+          <p>Timers de cocina que se ponen girando una perilla y un recetario argentino de 52 recetas con fotos, para cocinar paso a paso con las porciones que necesites.</p>
           <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>IA</li></ul>
           <div class="proyecto-acciones">
             <a class="boton-chico" href="../proyectos/a-punto/">Ver el proyecto</a>
@@ -95,13 +95,13 @@
           </div>
         </div>
       </article>
-      <article class="proyecto grande" data-cat="web">
-        <a class="foto" href="../proyectos/saldado/" tabindex="-1" aria-hidden="true"><img src="../assets/img/saldado.jpg" width="960" height="600" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-saldado"></a>
+      <article class="proyecto grande" data-cat="web ia">
+        <a class="foto" href="../proyectos/saldado/" tabindex="-1" aria-hidden="true"><img src="../assets/img/saldado.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-saldado"></a>
         <div class="proyecto-cuerpo">
           <p class="meta">App web, 2026</p>
           <h3><a class="proyecto-link" href="../proyectos/saldado/">Saldado</a></h3>
           <p>Dividí la cuenta del bar, el asado o el cumpleaños: cada uno paga lo suyo, al centavo, y sabés quién le transfiere a quién.</p>
-          <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Tesseract.js</li></ul>
           <div class="proyecto-acciones">
             <a class="boton-chico" href="../proyectos/saldado/">Ver el proyecto</a>
             <a class="boton-chico" href="https://saldado-arg.netlify.app/" target="_blank" rel="noopener">Abrir Saldado<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
@@ -109,12 +109,12 @@
         </div>
       </article>
       <article class="proyecto" data-cat="web">
-        <a class="foto" href="../proyectos/ambientes/" tabindex="-1" aria-hidden="true"><img src="../assets/img/ambientes.jpg" width="960" height="600" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-ambientes"></a>
+        <a class="foto" href="../proyectos/ambientes/" tabindex="-1" aria-hidden="true"><img src="../assets/img/ambientes.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-ambientes"></a>
         <div class="proyecto-cuerpo">
           <p class="meta">App web, 2026</p>
           <h3><a class="proyecto-link" href="../proyectos/ambientes/">Ambientes</a></h3>
           <p>Cargá hasta cuatro departamentos o casas, marcá qué te importa más y mirá cuál conviene, cuánto necesitás para entrar y qué negociar.</p>
-          <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MapLibre</li><li>Tesseract.js</li></ul>
           <div class="proyecto-acciones">
             <a class="boton-chico" href="../proyectos/ambientes/">Ver el proyecto</a>
             <a class="boton-chico" href="https://ambientes-arg.netlify.app/" target="_blank" rel="noopener">Abrir Ambientes<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
@@ -160,22 +160,16 @@
           </div>
         </div>
       </article>
-      <article class="proyecto" data-cat="ia">
-        <a class="foto foto-chat" href="../proyectos/quantum/" tabindex="-1" aria-hidden="true"><span class="chat"><span class="chat-codigo">MODELOS = [
-  &quot;openai/gpt-oss-20b&quot;,
-  &quot;openai/gpt-oss-120b&quot;,
-]
- 
-st.sidebar.selectbox(&quot;Elegí el modelo&quot;,
-                     options=MODELOS)</span></span></a>
+      <article class="proyecto" data-cat="ia web">
+        <a class="foto" href="../proyectos/quantum/" tabindex="-1" aria-hidden="true"><img src="../assets/img/quantum.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async" style="view-transition-name: cap-quantum"></a>
         <div class="proyecto-cuerpo">
-          <p class="meta">Chatbot, 2025</p>
+          <p class="meta">Chat con inteligencia artificial, 2026</p>
           <h3><a class="proyecto-link" href="../proyectos/quantum/">Quantum</a></h3>
-          <p>Un chat en Python que conversa con modelos de lenguaje abiertos, como GPT-OSS, a través de la API de Groq. El modelo se elige desde la barra lateral.</p>
-          <ul class="tec"><li>Python</li><li>Streamlit</li><li>Groq</li></ul>
+          <p>Un chat gratis que elige una inteligencia artificial para cada mensaje y te dice por qué. Sin cuenta: los chats quedan en tu navegador.</p>
+          <ul class="tec"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li><li>Groq</li><li>Workers AI</li></ul>
           <div class="proyecto-acciones">
             <a class="boton-chico" href="../proyectos/quantum/">Ver el proyecto</a>
-            <a class="boton-chico" href="https://quantumchat.streamlit.app/" target="_blank" rel="noopener">Abrir Quantum<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
+            <a class="boton-chico" href="https://quantum.probalo.workers.dev/" target="_blank" rel="noopener">Abrir Quantum<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
           </div>
         </div>
       </article>

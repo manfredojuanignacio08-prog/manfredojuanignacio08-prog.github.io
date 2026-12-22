@@ -73,12 +73,13 @@
         <p class="meta">App web, 2026</p>
         <h1 id="ficha-t">Saldado</h1>
         <p class="bajada">Dividí la cuenta del bar, el asado o el cumpleaños: cada uno paga lo suyo, al centavo, y sabés quién le transfiere a quién.</p>
-        <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Tesseract.js</li></ul>
         <div class="acciones">
           <a class="boton" href="https://saldado-arg.netlify.app/" target="_blank" rel="noopener">Abrir Saldado<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
+          <a class="boton boton-borde" href="https://mapas.probalo.workers.dev/#saldado" target="_blank" rel="noopener">Ver el mapa<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
         </div>
       </div>
-      <figure class="foto ficha-b-foto"><img src="../../assets/img/saldado.jpg" width="960" height="600" alt="Resultado de una cuenta en Saldado" decoding="async" style="view-transition-name: cap-saldado"></figure>
+      <figure class="foto ficha-b-foto"><img src="../../assets/img/saldado.jpg" width="1280" height="800" alt="El resultado de una cuenta en Saldado, impreso como un ticket" decoding="async" style="view-transition-name: cap-saldado"></figure>
     </div>
   </section>
 
@@ -86,20 +87,30 @@
     <div class="ficha-b-largo">
       <h2 id="que-t">Qué es</h2>
       <p>Saldado divide la cuenta del bar, el asado o el cumpleaños. En la cuenta detallada, en cinco pasos, cada uno paga lo suyo, al centavo, con propina, cubierto, descuentos e invitados. En partes iguales alcanza con el total y cuántos son.</p>
-      <p>Al final dice quién le transfiere a quién y arma el mensaje para mandar por WhatsApp. Las cuentas quedan anotadas en el dispositivo para volver a abrirlas.</p>
-      <p>Tiene modo oscuro, es gratis y no pide registrarse.</p>
+      <p>Lee los consumos de una foto del ticket con una red neuronal que corre en el propio teléfono, así que la foto no sale de ahí. Al final dice quién le transfiere a quién, y cada pago se marca cuando llega.</p>
+      <p>La cuenta se comparte con un link o un código QR que la lleva adentro: cada uno elige su nombre y ve lo suyo. No hay servidor ni registro, y funciona sin conexión.</p>
     </div>
     <div class="ficha-b-tiene">
       <h3>Qué tiene</h3>
       <ul>
         <li>Cuenta detallada o en partes iguales</li>
-        <li>Propina, cubierto, descuentos e invitados</li>
-        <li>Quién le transfiere a quién</li>
-        <li>Mensaje listo para WhatsApp</li>
+        <li>Lee el ticket desde una foto, sin subirla</li>
+        <li>Quién le transfiere a quién, con los pagos marcados</li>
+        <li>Se comparte con un link o un código QR</li>
       </ul>
     </div>
   </section>
 
+  <section class="seccion" aria-labelledby="capturas-t">
+    <div class="seccion-cabeza">
+      <h2 id="capturas-t">Capturas</h2>
+      <p>Tocá una para verla grande.</p>
+    </div>
+    <ul class="capturas-b" style="--cols: 2">
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="0" aria-label="Ver grande: El resultado de una cuenta en Saldado, impreso como un ticket"><img src="../../assets/img/saldado.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="1" aria-label="Ver grande: Quién le transfiere a quién, para marcar cada pago cuando llega"><img src="../../assets/img/saldado-pagos.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </section>
 
   <nav class="vecinos-b" aria-label="Otros proyectos">
     <a href="../../proyectos/a-punto/"><svg class="ic" aria-hidden="true"><use href="#i-volver"/></svg><span><small>Anterior</small><b>A Punto</b></span></a>
@@ -125,7 +136,19 @@
     <a href="../../formacion/">Formación</a>
   </nav>
 </footer>
-
+<dialog class="galeria" id="galeria" aria-labelledby="galeria-txt">
+  <figure>
+    <img id="galeria-img" src="data:," alt="">
+    <figcaption id="galeria-txt"></figcaption>
+  </figure>
+  <div class="galeria-botones">
+    <button type="button" class="boton-chico" id="galeria-ant">Anterior</button>
+    <span id="galeria-n" aria-live="polite"></span>
+    <button type="button" class="boton-chico" id="galeria-sig">Siguiente</button>
+    <button type="button" class="boton-chico galeria-cerrar" id="galeria-cerrar">Cerrar</button>
+  </div>
+</dialog>
+<script type="application/json" id="galeria-datos">{"proyecto":[["../../assets/img/saldado.jpg","El resultado de una cuenta en Saldado, impreso como un ticket"],["../../assets/img/saldado-pagos.jpg","Quién le transfiere a quién, para marcar cada pago cuando llega"]]}</script>
 <script src="../../assets/js/main.js" defer></script>
 </body>
 </html>

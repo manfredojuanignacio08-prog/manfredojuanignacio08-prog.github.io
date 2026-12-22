@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quantum, un proyecto de Juan Ignacio Manfredo</title>
-<meta name="description" content="Un chat en Python que conversa con modelos de lenguaje abiertos, como GPT-OSS, a través de la API de Groq. El modelo se elige desde la barra lateral.">
+<meta name="description" content="Un chat gratis que elige una inteligencia artificial para cada mensaje y te dice por qué. Sin cuenta: los chats quedan en tu navegador.">
 <meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15171C" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://manfredojuanignacio08-prog.github.io/proyectos/quantum/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Quantum, un proyecto de Juan Ignacio Manfredo">
-<meta property="og:description" content="Un chat en Python que conversa con modelos de lenguaje abiertos, como GPT-OSS, a través de la API de Groq. El modelo se elige desde la barra lateral.">
+<meta property="og:description" content="Un chat gratis que elige una inteligencia artificial para cada mensaje y te dice por qué. Sin cuenta: los chats quedan en tu navegador.">
 <meta property="og:url" content="https://manfredojuanignacio08-prog.github.io/proyectos/quantum/">
 <meta property="og:image" content="https://manfredojuanignacio08-prog.github.io/assets/img/og-b.png">
 <meta property="og:image:width" content="1200">
@@ -70,41 +70,49 @@
     <a class="boton-chico volver" href="../../proyectos/"><svg aria-hidden="true"><use href="#i-volver"/></svg>Todos los proyectos</a>
     <div class="ficha-b-cabeza">
       <div class="ficha-b-texto">
-        <p class="meta">Chatbot, 2025</p>
+        <p class="meta">Chat con inteligencia artificial, 2026</p>
         <h1 id="ficha-t">Quantum</h1>
-        <p class="bajada">Un chat en Python que conversa con modelos de lenguaje abiertos, como GPT-OSS, a través de la API de Groq. El modelo se elige desde la barra lateral.</p>
-        <ul class="tec"><li>Python</li><li>Streamlit</li><li>Groq</li></ul>
+        <p class="bajada">Un chat gratis que elige una inteligencia artificial para cada mensaje y te dice por qué. Sin cuenta: los chats quedan en tu navegador.</p>
+        <ul class="tec"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li><li>Groq</li><li>Workers AI</li></ul>
         <div class="acciones">
-          <a class="boton" href="https://quantumchat.streamlit.app/" target="_blank" rel="noopener">Abrir Quantum<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
+          <a class="boton" href="https://quantum.probalo.workers.dev/" target="_blank" rel="noopener">Abrir Quantum<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
           <a class="boton boton-borde" href="https://github.com/manfredojuanignacio08-prog/Chatbot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Ver el código</a>
+          <a class="boton boton-borde" href="https://mapas.probalo.workers.dev/#quantum" target="_blank" rel="noopener">Ver el mapa<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
         </div>
       </div>
-      <figure class="foto foto-chat ficha-b-foto"><span class="chat"><code class="chat-codigo" aria-label="Un fragmento del código de Quantum">MODELOS = [
-  &quot;openai/gpt-oss-20b&quot;,
-  &quot;openai/gpt-oss-120b&quot;,
-]
- 
-st.sidebar.selectbox(&quot;Elegí el modelo&quot;,
-                     options=MODELOS)</code></span></figure>
+      <figure class="foto ficha-b-foto"><img src="../../assets/img/quantum.jpg" width="1280" height="800" alt="Inicio de Quantum, con el átomo que tiene un electrón por cada IA" decoding="async" style="view-transition-name: cap-quantum"></figure>
     </div>
   </section>
 
   <section class="seccion ficha-b-cuerpo" aria-labelledby="que-t">
     <div class="ficha-b-largo">
       <h2 id="que-t">Qué es</h2>
-      <p>Un chat en Python hecho con Streamlit que conversa con modelos de lenguaje abiertos a través de la API de Groq. El modelo se elige desde la barra lateral y la respuesta aparece mientras se escribe.</p>
-      <p>La conversación queda guardada mientras dura la sesión.</p>
+      <p>Quantum junta siete inteligencias artificiales gratis en un solo chat. El modo Auto mira si el mensaje es código, algo para pensar o charla, elige una y explica por qué. Si esa falla o está llena, contesta la siguiente.</p>
+      <p>También se puede elegir a mano, comparar la misma pregunta en varias, usar claves propias y sumar plugins: vienen 17 y se agregan más desde GitHub. Tiene proyectos, búsqueda, copias de seguridad y el código largo se abre en un panel aparte.</p>
+      <p>Un servidor en Cloudflare cuida los topes de uso y pasa la respuesta en vivo, pero no guarda las conversaciones. La primera versión, de 2025, era un chat en Python con Streamlit.</p>
     </div>
     <div class="ficha-b-tiene">
       <h3>Qué tiene</h3>
       <ul>
-        <li>Elegir el modelo desde la barra lateral</li>
-        <li>Respuestas que llegan mientras se escriben</li>
-        <li>Historial de la conversación</li>
+        <li>Modo Auto que explica su elección</li>
+        <li>Siete IAs gratis, sin crear una cuenta</li>
+        <li>Comparar respuestas y editar sin perder versiones</li>
+        <li>Plugins propios o desde GitHub</li>
       </ul>
     </div>
   </section>
 
+  <section class="seccion" aria-labelledby="capturas-t">
+    <div class="seccion-cabeza">
+      <h2 id="capturas-t">Capturas</h2>
+      <p>Tocá una para verla grande.</p>
+    </div>
+    <ul class="capturas-b" style="--cols: 3">
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="0" aria-label="Ver grande: Inicio de Quantum, con el átomo que tiene un electrón por cada IA"><img src="../../assets/img/quantum.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="1" aria-label="Ver grande: Una respuesta de Quantum, con la IA que eligió y el motivo"><img src="../../assets/img/quantum-chat.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="2" aria-label="Ver grande: La página de plugins de Quantum"><img src="../../assets/img/quantum-plugins.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </section>
 
   <nav class="vecinos-b" aria-label="Otros proyectos">
     <a href="../../proyectos/ecosmart/"><svg class="ic" aria-hidden="true"><use href="#i-volver"/></svg><span><small>Anterior</small><b>EcoSmart</b></span></a>
@@ -130,7 +138,19 @@ st.sidebar.selectbox(&quot;Elegí el modelo&quot;,
     <a href="../../formacion/">Formación</a>
   </nav>
 </footer>
-
+<dialog class="galeria" id="galeria" aria-labelledby="galeria-txt">
+  <figure>
+    <img id="galeria-img" src="data:," alt="">
+    <figcaption id="galeria-txt"></figcaption>
+  </figure>
+  <div class="galeria-botones">
+    <button type="button" class="boton-chico" id="galeria-ant">Anterior</button>
+    <span id="galeria-n" aria-live="polite"></span>
+    <button type="button" class="boton-chico" id="galeria-sig">Siguiente</button>
+    <button type="button" class="boton-chico galeria-cerrar" id="galeria-cerrar">Cerrar</button>
+  </div>
+</dialog>
+<script type="application/json" id="galeria-datos">{"proyecto":[["../../assets/img/quantum.jpg","Inicio de Quantum, con el átomo que tiene un electrón por cada IA"],["../../assets/img/quantum-chat.jpg","Una respuesta de Quantum, con la IA que eligió y el motivo"],["../../assets/img/quantum-plugins.jpg","La página de plugins de Quantum"]]}</script>
 <script src="../../assets/js/main.js" defer></script>
 </body>
 </html>

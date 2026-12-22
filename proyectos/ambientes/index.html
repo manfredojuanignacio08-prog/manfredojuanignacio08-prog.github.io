@@ -73,12 +73,13 @@
         <p class="meta">App web, 2026</p>
         <h1 id="ficha-t">Ambientes</h1>
         <p class="bajada">Cargá hasta cuatro departamentos o casas, marcá qué te importa más y mirá cuál conviene, cuánto necesitás para entrar y qué negociar.</p>
-        <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <ul class="tec"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MapLibre</li><li>Tesseract.js</li></ul>
         <div class="acciones">
           <a class="boton" href="https://ambientes-arg.netlify.app/" target="_blank" rel="noopener">Abrir Ambientes<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
+          <a class="boton boton-borde" href="https://mapas.probalo.workers.dev/#ambientes" target="_blank" rel="noopener">Ver el mapa<svg aria-hidden="true"><use href="#i-afuera"/></svg></a>
         </div>
       </div>
-      <figure class="foto ficha-b-foto"><img src="../../assets/img/ambientes.jpg" width="960" height="600" alt="Ambientes mostrando qué opción gana, con un ejemplo de tres alquileres" decoding="async" style="view-transition-name: cap-ambientes"></figure>
+      <figure class="foto ficha-b-foto"><img src="../../assets/img/ambientes.jpg" width="1280" height="800" alt="Ambientes mostrando qué opción gana, con un ejemplo de tres alquileres" decoding="async" style="view-transition-name: cap-ambientes"></figure>
     </div>
   </section>
 
@@ -86,14 +87,14 @@
     <div class="ficha-b-largo">
       <h2 id="que-t">Qué es</h2>
       <p>Ambientes es una planilla para comparar departamentos y casas antes de alquilar o comprar. Cargás hasta cuatro opciones pegando el texto del aviso, leyendo una captura o completando la ficha.</p>
-      <p>Marcás qué te importa más y te muestra cuál conviene, cuánto necesitás para entrar, cuánto vas a pagar con los ajustes y qué negociar. Las compara punto por punto y dibuja la superficie de cada una a la misma escala.</p>
-      <p>Para las visitas llevás la lista en el celular, sacás fotos y anotás lo que ves. Se puede instalar, tiene modo oscuro, guarda todo solo en el dispositivo y es gratis, sin registrarse.</p>
+      <p>Marcás qué te importa más y te muestra cuál conviene, cuánto necesitás para entrar, cuánto vas a pagar con los ajustes y qué negociar. También pone dos opciones mano a mano, con lo que cada una tiene a favor y en contra.</p>
+      <p>El mapa ubica cada opción y dice qué hay a diez minutos a pie, a cuánto queda tu trabajo y a qué hora le da el sol, con los edificios en 3D. Para las visitas llevás la lista en el celular. Guarda todo solo en el dispositivo y es gratis, sin registrarse.</p>
     </div>
     <div class="ficha-b-tiene">
       <h3>Qué tiene</h3>
       <ul>
         <li>Hasta cuatro opciones, de alquiler o compra</li>
-        <li>Carga desde el texto del aviso o una captura</li>
+        <li>Mapa con lo que hay cerca, distancias y sol</li>
         <li>Ganador, plata para entrar y qué negociar</li>
         <li>Lista para las visitas, con fotos</li>
       </ul>
@@ -106,9 +107,9 @@
       <p>Tocá una para verla grande.</p>
     </div>
     <ul class="capturas-b" style="--cols: 2">
-      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="0" aria-label="Ver grande: Ambientes mostrando qué opción gana, con un ejemplo de tres alquileres"><img src="../../assets/img/ambientes.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></button></li>
-      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="1" aria-label="Ver grande: Inicio de Ambientes"><img src="../../assets/img/ambientes-inicio.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></button></li>
-      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="2" aria-label="Ver grande: Comparación punto por punto y superficies a escala"><img src="../../assets/img/ambientes-compara.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="0" aria-label="Ver grande: Ambientes mostrando qué opción gana, con un ejemplo de tres alquileres"><img src="../../assets/img/ambientes.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="1" aria-label="Ver grande: El mapa con las tres opciones y la distancia al trabajo"><img src="../../assets/img/ambientes-mapa.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="2" aria-label="Ver grande: Dos opciones mano a mano, con lo que cada una tiene a favor y en contra"><img src="../../assets/img/ambientes-compara.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async"></button></li>
       <li><button type="button" class="foto captura-b" data-galeria="proyecto" data-i="3" aria-label="Ver grande: La lista para las visitas"><img src="../../assets/img/ambientes-visitas.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></button></li>
     </ul>
   </section>
@@ -149,7 +150,7 @@
     <button type="button" class="boton-chico galeria-cerrar" id="galeria-cerrar">Cerrar</button>
   </div>
 </dialog>
-<script type="application/json" id="galeria-datos">{"proyecto":[["../../assets/img/ambientes.jpg","Ambientes mostrando qué opción gana, con un ejemplo de tres alquileres"],["../../assets/img/ambientes-inicio.jpg","Inicio de Ambientes"],["../../assets/img/ambientes-compara.jpg","Comparación punto por punto y superficies a escala"],["../../assets/img/ambientes-visitas.jpg","La lista para las visitas"]]}</script>
+<script type="application/json" id="galeria-datos">{"proyecto":[["../../assets/img/ambientes.jpg","Ambientes mostrando qué opción gana, con un ejemplo de tres alquileres"],["../../assets/img/ambientes-mapa.jpg","El mapa con las tres opciones y la distancia al trabajo"],["../../assets/img/ambientes-compara.jpg","Dos opciones mano a mano, con lo que cada una tiene a favor y en contra"],["../../assets/img/ambientes-visitas.jpg","La lista para las visitas"]]}</script>
 <script src="../../assets/js/main.js" defer></script>
 </body>
 </html>
