@@ -1,0 +1,10 @@
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fuentes/atkinson.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fuentes/atkinson-800.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:Jost;src:url(../fuentes/jost.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(../fuentes/schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(../fuentes/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Saira;src:url(../fuentes/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:Asap;src:url(../fuentes/asap.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fuentes/barlow-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fuentes/barlow-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--font-mono:Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono",monospace!important}

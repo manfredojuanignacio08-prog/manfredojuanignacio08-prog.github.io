@@ -1,0 +1,152 @@
+/* Lo propio de cada dibujo: cómo se ven las ramas y qué se mueve al elegir una. */
+
+/* ---------- A Punto ---------- */
+@media (min-width:48rem){[data-t=a-punto] .nodo ul{color:#f3dcd6}[data-t=a-punto] .nodo.va .rama{color:#ffd9a0}}
+.guia{stroke-opacity:.45;transition:stroke .25s,stroke-opacity .25s,stroke-width .25s}
+.guia.va{stroke:#ffd9a0;stroke-opacity:1;stroke-width:4}
+.perilla{transform-origin:480px 320px;transform:rotate(var(--giro,30deg));transition:transform .7s cubic-bezier(.3,1.25,.45,1);cursor:grab}
+.arco{stroke-dasharray:var(--arco,30) 360;transition:stroke-dasharray .7s var(--sale)}
+[data-t=a-punto] .hojita{border-top:9px double var(--fa)}
+@media (min-width:75rem){[data-t=a-punto] .hoja .escena>svg .perilla{touch-action:none}}
+
+/* ---------- Saldado ---------- */
+[data-t=saldado] body,.tapa[data-t=saldado]{background:var(--pag) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='2' d='M0 0h80v80H0z'/%3E%3Cpath fill='%23fff' fill-opacity='.035' d='M40 8 72 40 40 72 8 40z'/%3E%3C/svg%3E")}
+.tapa-sola{display:none}.arte .tapa-sola{display:inline}
+.moneda{transform:translate(var(--mx,262px),var(--my,74px));transition:transform .7s cubic-bezier(.4,1.2,.5,1)}
+.arte .moneda{display:none}
+@media (min-width:48rem){
+[data-t=saldado] .hoja .nodo{width:27.500%;rotate:var(--gira);transition:rotate .4s var(--sale),scale .4s var(--sale);--z:.42em;filter:drop-shadow(0 5px 5px rgba(3,32,22,.5));z-index:1}
+[data-t=saldado] .hoja .nodo::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat}
+[data-t=saldado] .nodo.va{rotate:0deg;scale:1.06;z-index:2}
+[data-t=saldado] .nodo.va::before{background:#d7f7e6}
+[data-t=saldado] .nodo{color:#1b1c1f}
+[data-t=saldado] .nodo{padding:1em 1em 1.5em}
+[data-t=saldado] .nodo ul{margin-top:.6em;padding-top:.5em;border-top:2px dashed #aaa79d;font:600 .88em/1.35 "IBM Plex Mono",Consolas,monospace}
+[data-t=saldado] .nodo ul li{padding:.2em 0}
+[data-t=saldado] .rama{font-size:1.4em}
+}
+[data-t=saldado] .hojita{border-radius:4px 4px 0 0;padding-bottom:2.4rem;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/18px 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/18px 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat}
+[data-t=saldado] .hojita h2{padding-bottom:.8rem;border-bottom:3px dashed #aaa79d}
+[data-t=saldado] .hojita dt{font:600 1rem/1.3 "IBM Plex Mono",Consolas,monospace}
+
+/* ---------- Ambientes ---------- */
+.tapa[data-t=ambientes]{background:#fff}
+.gr{stroke:#dbe6f5;stroke-width:1}
+.cuarto{fill:transparent;transition:fill .35s}
+.cuarto.va{fill:#ffe48a}
+.arte .cuarto[data-r="1"]{fill:#ffe48a}
+.mueble{stroke:#7e95cf;fill:none;pointer-events:none}
+.muro{stroke:#1d3fa6;pointer-events:none}
+@media (min-width:48rem){[data-t=ambientes] .nodo{color:#22304d}[data-t=ambientes] .rama{color:#1d3fa6}}
+@media (min-width:48rem){[data-t=ambientes] .escena{background:#fff;box-shadow:0 0 0 12px #5f4029,0 0 0 14px #42291a;width:calc(100% - 28px);margin:14px auto}[data-t=ambientes] .nodo ul{max-width:14em}}
+.tapa[data-t=ambientes]:not(.abierta){--pag:#7a5538;color:#fff}
+[data-t=ambientes] .hojita{position:relative;padding-top:2rem;margin-top:.7rem;padding-left:2.9rem;background:linear-gradient(90deg,transparent 2rem,#e08a7e 2rem calc(2rem + 2px),transparent calc(2rem + 2px)) var(--fb);box-shadow:0 0 0 12px #5f4029,0 0 0 14px #42291a}
+[data-t=ambientes] .hojita::before{content:"";position:absolute;left:50%;top:-1.45rem;width:9rem;height:2.6rem;margin-left:-4.500rem;border-radius:9px;background:linear-gradient(#dfe3e6,#aeb5bb);box-shadow:0 3px 0 #7c848b}
+
+/* ---------- Quantum ---------- */
+.halo{fill:#4a55c8;opacity:.055}
+.orb{stroke:#aeb6e6;stroke-width:3;transition:stroke .3s,stroke-width .3s}
+.orb.va{stroke:var(--ele,#4a55c8);stroke-width:5}
+.nucleo{fill:none;stroke:var(--ele,#4a55c8);stroke-width:4;transition:stroke .3s}
+.elec{transition:scale .45s var(--resorte)}
+.elec.va{scale:1.55}
+.arte .elec[data-r="0"]{scale:1.4}
+@media (min-width:48rem){[data-t=quantum] .nodo ul{color:#434969}[data-t=quantum] .nodo.va .rama{color:var(--ele)}}
+.tapa[data-t=quantum]:not(.abierta){--pag:#14172b;color:#fff}
+#p-quantum .hojita{--fa:var(--ele);border:3px solid var(--ele);transition:border-color .3s}
+
+/* ---------- Control de Trama ---------- */
+.pasada{opacity:.62;transition:opacity .5s .1s}
+.pasada.va,.arte .pasada{opacity:1}
+.arte .bobina,.arte .lanza{display:none}
+.bobina{transition:opacity .3s;opacity:.65}.bobina.va{opacity:1}
+.lanza{transform:translate(884px,var(--ly,121px));transition:none;pointer-events:none}
+.hiloL{stroke:var(--lc,#f2a33a)}
+.lanza.cruza{animation:cruza .85s cubic-bezier(.5,.05,.25,1)}
+@keyframes cruza{from{transform:translate(230px,var(--ly))}}
+@media (min-width:48rem){
+[data-t=trama] .nodo{display:flex;align-items:center;width:96%}
+[data-t=trama] .rama{width:16.500%;flex:none;font-size:1.32em;line-height:1.05}
+[data-t=trama] .nodo ul{display:flex;gap:.7em;margin:0 0 0 8%;font-stretch:84%;font-weight:600}
+[data-t=trama] .nodo ul li{padding:.42em .7em;background:#f7efdc;color:#1a2b40;border-radius:2px;box-shadow:inset 0 0 0 1.500px #f7efdc,inset 0 0 0 2.500px #b8a479,0 2px 3px rgba(8,20,34,.4);white-space:nowrap}
+[data-t=trama] .nodo.va ul li{background:#fff}
+[data-t=trama] .nodo.va .rama{color:#ffc978}
+}
+[data-t=trama] .nodo .rama{font-stretch:88%}
+[data-t=trama] .hojita{border-top:1.5rem solid #e2d3ae;background-image:radial-gradient(circle at 50% 50%,#1e3a5f 0 4px,transparent 4.500px);background-size:20px 24px;background-repeat:repeat-x;background-position:0 -1.5rem;background-origin:border-box;background-clip:padding-box,border-box;background-color:var(--fb)}
+
+/* ---------- EcoSmart ---------- */
+.sol{fill:#c9f0cf}
+.hojaV .hj{fill:#2d7a47;stroke:#b1e5bb;stroke-width:7;stroke-linejoin:round;transition:fill .3s}.hojaV .nv{fill:none;stroke:#36864f;stroke-width:3;stroke-linecap:round;transition:stroke .3s}
+.hojaV.va .hj{fill:#c6fb7b}.hojaV.va .nv{stroke:#b4ee66}
+.arte .hojaV:nth-of-type(odd) .hj{fill:#2d7a47}
+.mece{transition:scale .5s var(--resorte)}.hojaV.va .mece{scale:1.07}
+@media (min-width:48rem){[data-t=ecosmart] .nodo{color:#fff}[data-t=ecosmart] .nodo.va{color:#12361f}}
+@media (min-width:48rem){[data-t=ecosmart] .nodo{text-align:center;width:max-content}[data-t=ecosmart] .nodo ul{margin-top:.2em}[data-t=ecosmart] .nodo ul li{padding:.08em 0}[data-t=ecosmart] .rama{font-size:1.4em}}
+.tapaT{transform-origin:392px 278px}
+.residuos{opacity:0}
+.abre .tapaT{animation:tapaT 1s var(--sale)}
+.abre .residuos{animation:cae 1s ease-in}
+@keyframes tapaT{0%,100%{transform:none}22%,62%{transform:rotate(-34deg)}}
+@keyframes cae{0%{transform:translate(20px,-150px) rotate(40deg);opacity:1}70%{transform:translateY(80px);opacity:1}71%,100%{opacity:0}}
+[data-t=ecosmart] .hojita{border-top:1.1rem solid #232323;border-radius:22px 22px 30px 30px}
+.tapa[data-t=ecosmart]:not(.abierta){--pag:#12502c;color:#fff}
+
+/* ---------- Jade Dragon ---------- */
+.px image,.px{image-rendering:pixelated}
+[data-t=jade] .escena>svg{overflow:hidden}
+@media (min-width:48rem){
+[data-t=jade] .escena{box-shadow:0 0 0 3px #2a1405,0 0 0 7px #e9b44a,0 0 0 10px #7a1417;width:calc(100% - 20px);margin:10px auto}
+[data-t=jade] .nodo{padding:.75em 1em .8em;background:rgba(23,13,44,.88);border:2px solid #7b5a86;min-width:19.500%}
+[data-t=jade] .nodo.va{background:#7a1417;border-color:#f0c25c}
+[data-t=jade] .rama{color:#f6cd6b;font-size:1.5em}
+[data-t=jade] .nodo ul{color:#efe3f3;margin-top:.15em}
+[data-t=jade] .nodo.va ul{color:#ffe9cf}
+}
+.arte .fichasJ{display:none}
+.sp{transition:scale .4s var(--resorte)}.sp.va{scale:1.08}
+.dragonV{transform:translate(var(--dx,480px),var(--dy,226px)) scale(var(--ds,1),1);transition:transform 1.1s cubic-bezier(.5,.05,.2,1)}
+.cuadros image{opacity:0;animation:aleteo .8s steps(1) calc(var(--c)*.2s) infinite}
+@keyframes aleteo{0%{opacity:1}25%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cuadros image:first-child{opacity:1;animation:none}.cuadros image{animation:none}}
+[data-t=jade] .dice h1,.tapa[data-t=jade] .lomo span{color:#f6c65a}
+[data-t=jade] .dice h1{font-weight:800;text-shadow:0 2px 0 #7c3d0e,0 3px 0 #4e2208}
+[data-t=jade] .hojita{border:3px solid #7a1417;box-shadow:0 0 0 3px #e9b44a}
+[data-t=jade] .hojita h2{font-weight:800;font-size:2rem}
+[data-t=jade] .hojita dt{font-size:1.06rem}
+
+/* ---------- Del problema real al proyecto ---------- */
+.t1{fill:#7c4a22}.t2{fill:#64391a}.t3{fill:#4b2912}
+.piedra{fill:#a98a68}
+.copa .c0{fill:#2f8a4a}.copa .c1{fill:#26763e}.copa .c2{fill:#1d6334}
+.tronco,.nada{fill:#8a5a2b}.rm{stroke:#8a5a2b}
+.sv{stroke:#f97316;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--sale)}
+.sv.ya,.arte .sv{stroke-dashoffset:0}
+.flores{fill:#fdba4d}
+.br circle{fill:#fffbeb;stroke:#8a5a2b;stroke-width:4;transition:fill .3s,stroke .3s}
+.br text{font:700 19px "Libre Franklin",sans-serif;text-anchor:middle;fill:#5b3a1c}
+.br.ya circle{fill:#fdba4d;stroke:#c2410c}
+.br{transition:scale .4s var(--resorte)}.br.va{scale:1.4}
+.br.va circle{fill:#c2410c}.br.va text{fill:#fff}
+@media (min-width:48rem){
+[data-t=problema] .nodo[data-r="0"],[data-t=problema] .nodo[data-r="1"]{color:#fff3da}
+[data-t=problema] .nodo:not([data-r="0"]):not([data-r="1"]).va .rama{color:#b4410a}
+[data-t=problema] .nodo.va[data-r="0"] .rama,[data-t=problema] .nodo.va[data-r="1"] .rama{color:#ffc27a}
+}
+.tapa[data-t=problema]:not(.abierta){--pag:#14532d;color:#fff}
+[data-t=problema] .hojita{border:2px solid #d9cba3;border-left:.8rem solid #15703a}
+
+/* ---------- Teléfono: el dibujo va de lado a lado, y las ramas quedan abajo como botones ---------- */
+@media (max-width:47.99rem){
+[data-t=saldado] .tapa-sola{display:inline}
+[data-t=saldado] .hoja .moneda,[data-t=jade] .hoja .fichasJ{display:none}
+[data-t=ambientes] .escena>svg{background:#fff}
+[data-t=jade] .escena>svg{height:19rem;border:solid #e9b44a;border-width:3px 0}
+[data-t=trama] .hoja .bobina{display:none}
+}
+@media (min-width:48rem) and (max-width:74.99rem){[data-t=trama] .nodos{font-size:clamp(.75rem,1.6cqi,1rem)}}
+@media (max-width:74.99rem){[data-t=ambientes] .ficha{margin-top:1.4rem}}
