@@ -9,6 +9,23 @@ const polar = (x, y, r, g) => r1(x + r * Math.sin(rad(g))) + ' ' + r1(y - r * Ma
 const veces = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const marcar = (svg, i) => svg.querySelectorAll('[data-r]').forEach(e => e.classList.toggle('va', +e.dataset.r === i));
 
+// El hilo de "Del problema real al proyecto": sale enredado de un globo de charla, se va desarmando y entra derecho en una pantalla, donde termina en un tilde.
+const HILO = (() => {
+  const P = [], N = 620, sua = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+  for (let k = 0; k <= N; k++) {
+    const t = k / N, a = 122 * (1 - sua((t - .44) / .45)), g = 2.4 + t * 13.5 * 2 * Math.PI;
+    P.push([232 + 470 * sua((t - .4) / .62) + a * (1.1 * Math.cos(g) + .32 * Math.sin(g * .37)), 318 + a * (.8 * Math.sin(g * 1.09) + .24 * Math.cos(g * .61))]);
+  }
+  P.push([772, 318], [806, 354], [876, 284]);
+  let s = 0; const L = P.map((q, k) => s += k ? Math.hypot(q[0] - P[k - 1][0], q[1] - P[k - 1][1]) : 0);
+  const cerca = (x, y, desde) => { let m = 0, v = 1e9; P.forEach((q, k) => { const c = Math.hypot(q[0] - x, q[1] - y); if (k >= desde && c < v) { v = c; m = k; } }); return [r1(P[m][0]), r1(P[m][1]), L[m] / s]; };
+  const med = (q, w) => r1((q[0] + w[0]) / 2) + ' ' + r1((q[1] + w[1]) / 2);
+  return {
+    d: `M${P[0].map(r1).join(' ')}` + P.slice(1, N).map((q, k) => `Q${q.map(r1).join(' ')} ${med(q, P[k + 2])}`).join('') + P.slice(N).map(q => 'L' + q.map(r1).join(' ')).join(''),
+    paradas: [cerca(130, 225, 60), cerca(290, 420, 190), cerca(440, 262, 340), cerca(560, 340, 420), cerca(684, 318, 560), [826, 398, 1]]
+  };
+})();
+
 window.ESCENAS = {
   /* ---------- A Punto: la perilla del timer ---------- */
   'a-punto': {
@@ -133,42 +150,39 @@ window.ESCENAS = {
     al(svg, i) { marcar(svg, i); const t = svg; t.classList.remove('abre'); void t.getBoundingClientRect(); t.classList.add('abre'); }
   },
 
-  /* ---------- Jade Dragon: la pantalla del juego, con su arte real ---------- */
+  /* ---------- Jade Dragon: capturas del juego, y abajo su barra de construir como selector ---------- */
   'jade': {
-    celu: '250 20 460 556', tapa: '210 0 540 660', nodos: [[112, 92, 'd m'], [112, 316, 'd m'], [112, 540, 'd m'], [712, 92, 'd m'], [712, 316, 'd m'], [712, 540, 'd m']],
+    celu: '0 0 960 540', tapa: '690 0 590 720', nodos: Array.from({ length: 6 }, (_, i) => [160 * i, 540, 'd']),
     dibujo: p => {
-      const im = (n, x, y, w, h, c = '') => `<image href="arte/${n}.png" x="${x}" y="${y}" width="${w}" height="${h}" ${c}/>`;
-      const sprites = [['lm_torre_0', 90, 126], ['lm_estupa_0', 90, 110], ['hero_shanque_0', 90, 126], ['chiyou_0', 124, 128], ['wukong_0', 108, 126], ['ryujin_0', 116, 96]];
-      return `<defs><linearGradient id="${p}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f30"/><stop offset=".3" stop-color="#3b1e62"/><stop offset=".55" stop-color="#93375f"/><stop offset=".72" stop-color="#d9634e"/><stop offset="1" stop-color="#2b1a3c"/></linearGradient></defs>
-      <path fill="url(#${p}s)" d="M-200-200h1360v1040H-200z"/>
-      <g fill="#fff">${veces(46, i => `<path opacity="${.35 + (i * 37 % 60) / 100}" d="M${(i * 197) % 958} ${(i * 83) % 250}h${i % 7 ? 2 : 4}v${i % 7 ? 2 : 4}h-${i % 7 ? 2 : 4}z"/>`)}</g>
-      <g class="px">${im('titulo_luna', 398, 30, 164, 164)}
-      <g class="lejos">${im('titulo_karst_0', -160, -56, 1280, 720)}</g><g class="medio">${im('titulo_karst_1', -160, -10, 1280, 720)}</g>${im('titulo_karst_2', -160, -4, 1280, 720)}${im('titulo_karst_3', -160, 14, 1280, 720)}
-      ${im('titulo_palacio', 302, 262, 356, 304)}</g>
-      <path fill="#1a1029" d="M-200 562h1360v280H-200z"/><g fill="#e88a4c" opacity=".5">${veces(16, i => `<path d="M${330 + (i * 61) % 300} ${574 + (i * 13) % 58}h${14 + (i * 7) % 30}v2h-${14 + (i * 7) % 30}z"/>`)}</g>
-      <g class="grullas">${im('xianhe_0', 590, 214, 72, 54)}${im('xianhe_2', 300, 236, 54, 40)}</g>
-      <g class="dragonV"><g class="cuadros px">${veces(4, i => im(`logo_dragon_${i}`, -230, -40, 459, 81, `style="--c:${i}"`))}</g></g>
-      <g class="fichasJ">${sprites.map(([n, w, h], i) => { const x = i < 3 ? 58 : 634, y = [92, 316, 540][i % 3]; return `<g class="sp" data-r="${i}" style="transform-origin:${x}px ${y + 62}px">${im(n, x - w / 2, y + 62 - h, w, h)}</g>`; }).join('')}</g>`;
+      // La portada es la pantalla de título; el mapa, una captura por rama. Cada captura se pide recién cuando hace falta.
+      if (p[0] === 'p') return '<image href="arte/juego/portada.webp" width="1280" height="720"/>';
+      const pantallas = ['defender', 'mundos', 'heroes', 'jefes', 'modos', 'dentro'];
+      const fichas = [['lm_torre_0', 45, 63], ['lm_pabellon_0', 65, 71], ['hero_shanque_0', 50, 70], ['chiyou_0', 74, 76], ['wukong_0', 62, 72], ['lm_guerrero_0', 45, 63]];
+      return `<path fill="#0a0719" d="M0 0h960v640H0z"/>${pantallas.map((n, i) => `<image class="pant" data-p="${i}" data-de="arte/juego/${n}.webp" width="960" height="540"/>`).join('')}
+      <path fill="#1b0d0c" d="M0 540h960v100H0z"/><path class="puesto" d="M0 540h160v100H0z"/>
+      <g class="fichasJ">${fichas.map(([n, w, h], i) => `<g class="sp" data-r="${i}" style="transform-origin:${80 + 160 * i}px 612px"><image href="arte/${n}.png" x="${80 + 160 * i - w / 2}" y="${614 - h}" width="${w}" height="${h}"/></g>`).join('')}</g>
+      <g class="dragonV"><g class="cuadros px">${veces(4, i => `<image href="arte/logo_dragon_${i}.png" x="-151" y="-40" width="302" height="74" style="--c:${i}"/>`)}</g></g>`;
     },
-    al(svg, i) { marcar(svg, i); const izq = i < 3; svg.style.setProperty('--dx', izq ? '530px' : '416px'); svg.style.setProperty('--dy', [96, 226, 470][i % 3] + 'px'); svg.style.setProperty('--ds', izq ? -1 : 1); },
-    figura: i => { const [n, w, h] = [['obs_farol_1', 92, 124], ['lm_pabellon_0', 196, 212], ['hero_mei_0', 100, 140], ['nian_0', 264, 208], ['kyubi_0', 284, 212], ['palacio_0', 212, 252]][i]; return { src: `arte/${n}.png`, width: w, height: h }; }
+    al(svg, i) {
+      marcar(svg, i);
+      const P = [...svg.querySelectorAll('.pant')], pedir = x => { if (!x.hasAttribute('href')) x.setAttribute('href', x.dataset.de); };
+      pedir(P[i]); P.forEach((x, k) => x.classList.toggle('va', k === i));
+      (window.requestIdleCallback || (f => setTimeout(f, 900)))(() => P.forEach(pedir));
+      svg.style.setProperty('--dx', 80 + 160 * i + 'px');
+    },
+    figura: i => { const [n, w, h] = [['lm_dragon_farol_0', 276, 204], ['palacio_0', 212, 252], ['hero_yulan_0', 150, 210], ['nian_0', 264, 208], ['kyubi_0', 284, 212], ['carpincho_0', 180, 138]][i]; return { src: `arte/${n}.png`, width: w, height: h }; }
   },
 
-  /* ---------- Del problema real al proyecto: el árbol y sus raíces ---------- */
+  /* ---------- Del problema real al proyecto: un ovillo que se desenreda hasta dibujar la solución ---------- */
   'problema': {
-    celu: '250 -20 460 640', tapa: '150 0 660 700', nodos: [[270, 544, 'i m'], [692, 550, 'd m'], [238, 330, 'i m'], [722, 322, 'd m'], [260, 112, 'i m'], [704, 112, 'd m']],
+    celu: '26 166 904 366', tapa: '20 40 700 700', nodos: [[46, 18, 'd'], [196, 494, 'd'], [400, 18, 'd'], [470, 494, 'd'], [652, 18, 'd'], [744, 494, 'd']],
     dibujo: () => {
-      const ramas = ['M470 440C452 500 400 530 302 544', 'M490 440c14 58 70 96 168 108', 'M472 380C430 372 380 330 272 330', 'M488 350c50 0 90-28 198-28', 'M474 270C450 190 390 118 294 112', 'M486 262c18-84 80-146 184-150'];
-      const copa = [[480, 110, 92], [400, 150, 74], [566, 150, 78], [350, 214, 60], [614, 222, 62], [440, 220, 80], [530, 222, 82], [480, 60, 60]];
-      return `<path class="t1" d="M-3000 436H-200v-8c180-14 340 12 520 4s260-18 420-8 280 2 420 2h2800v2400H-3000z"/><path class="t2" d="M-3000 500H-200c220 18 380-14 560 2s380 22 800-6h2800v2400H-3000z"/><path class="t3" d="M-3000 588H-200c260-12 420 16 640 6s460-10 720 4h2800v2400H-3000z"/>
-      <g class="piedra"><ellipse cx="86" cy="476" rx="15" ry="9"/><ellipse cx="884" cy="466" rx="19" ry="11"/><ellipse cx="800" cy="618" rx="22" ry="11"/><ellipse cx="452" cy="606" rx="15" ry="8"/><ellipse cx="560" cy="478" rx="9" ry="6"/><ellipse cx="140" cy="616" rx="18" ry="10"/></g>
-      <g class="copa">${copa.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" class="c${i % 3}"/>`).join('')}</g>
-      <path class="tronco" d="M446 446c18-50 20-110 14-190-4-40 0-70 20-90 20 20 24 50 20 90-6 80-4 140 14 190z"/>
-      <g fill="none" stroke-linecap="round">${ramas.map((d, i) => `<path class="rm" data-r="${i}" d="${d}" stroke-width="${i < 2 ? 15 : 13}"/><path class="sv" data-r="${i}" pathLength="1" d="${d}" stroke-width="6"/>`).join('')}
-      <path class="rm" stroke-width="7" d="M480 440c4 60-8 100-2 150M440 512c-30 30-52 44-96 58M540 526c26 34 50 50 92 66"/></g>
-      <g class="flores">${copa.slice(0, 7).map(([x, y, r], i) => `<circle cx="${x + (i % 2 ? r * .4 : -r * .35)}" cy="${y + (i % 3 - 1) * r * .4}" r="8"/>`).join('')}</g>
-      <g class="brotes">${[[302, 544], [658, 548], [272, 330], [686, 322], [294, 112], [670, 112]].map(([x, y], i) => `<g class="br" data-r="${i}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 6.500}">${i + 1}</text></g>`).join('')}</g>`;
+      const { d, paradas } = HILO;
+      return `<path class="globo" d="M46 178H414V462H152L86 520 92 462H46z"/><path class="globo" d="M736 238H916V398H736z"/><path class="linea" d="M736 262H916"/>
+      ${paradas.map(([x, y], i) => `<path class="guia" d="M${x} ${y}V${i % 2 ? 486 : 152}"/>`).join('')}
+      <path class="hilo" d="${d}"/><path class="hilo ya" pathLength="1" d="${d}"/>
+      ${paradas.map(([x, y], i) => `<g class="pto" data-r="${i}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="18"/><text x="${x}" y="${y + 7}">${i + 1}</text></g>`).join('')}`;
     },
-    al(svg, i) { marcar(svg, i); svg.querySelectorAll('.sv,.br').forEach(e => e.classList.toggle('ya', +e.dataset.r <= i)); }
+    al(svg, i) { marcar(svg, i); svg.style.setProperty('--va', 1 - HILO.paradas[i][2]); svg.querySelectorAll('.pto').forEach(e => e.classList.toggle('ya', +e.dataset.r <= i)); }
   }
 };

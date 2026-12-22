@@ -99,17 +99,18 @@
 /* ---------- Jade Dragon ---------- */
 .px image,.px{image-rendering:pixelated}
 [data-t=jade] .escena>svg{overflow:hidden}
+.pant{opacity:0;transition:opacity .4s}.pant.va{opacity:1}
 @media (min-width:48rem){
 [data-t=jade] .escena{box-shadow:0 0 0 3px #2a1405,0 0 0 7px #e9b44a,0 0 0 10px #7a1417;width:calc(100% - 20px);margin:10px auto}
-[data-t=jade] .nodo{padding:.75em 1em .8em;background:rgba(23,13,44,.88);border:2px solid #7b5a86;min-width:19.500%}
-[data-t=jade] .nodo.va{background:#7a1417;border-color:#f0c25c}
-[data-t=jade] .rama{color:#f6cd6b;font-size:1.5em}
-[data-t=jade] .nodo ul{color:#efe3f3;margin-top:.15em}
-[data-t=jade] .nodo.va ul{color:#ffe9cf}
+[data-t=jade] .nodo{width:16.667%;height:15.625%;border-top:4px solid #e9b44a;border-left:2px solid #5a2a1a;display:flex}
+[data-t=jade] .nodo:first-child{border-left:0}
+[data-t=jade] .rama{flex:1;padding:0 .2em .4em;display:flex;align-items:flex-end;justify-content:center;color:#f6cd6b;font-size:min(1.2em,2.15cqi);white-space:nowrap;text-align:center;text-shadow:0 1px 0 #1b0d0c,0 0 6px #1b0d0c}
+[data-t=jade] .nodo ul{display:none}
+[data-t=jade] .nodo.va .rama{color:#fff3d6}
 }
-.arte .fichasJ{display:none}
-.sp{transition:scale .4s var(--resorte)}.sp.va{scale:1.08}
-.dragonV{transform:translate(var(--dx,480px),var(--dy,226px)) scale(var(--ds,1),1);transition:transform 1.1s cubic-bezier(.5,.05,.2,1)}
+.puesto{fill:#8e1c1b;transform:translateX(calc(var(--dx,80px) - 80px));transition:transform .5s var(--sale)}
+.sp{transition:scale .4s var(--resorte)}.sp.va{scale:1.16}
+.dragonV{transform:translate(var(--dx,480px),536px);transition:transform .9s cubic-bezier(.5,.05,.2,1)}
 .cuadros image{opacity:0;animation:aleteo .8s steps(1) calc(var(--c)*.2s) infinite}
 @keyframes aleteo{0%{opacity:1}25%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.cuadros image:first-child{opacity:1;animation:none}.cuadros image{animation:none}}
@@ -120,32 +121,34 @@
 [data-t=jade] .hojita dt{font-size:1.06rem}
 
 /* ---------- Del problema real al proyecto ---------- */
-.t1{fill:#7c4a22}.t2{fill:#64391a}.t3{fill:#4b2912}
-.piedra{fill:#a98a68}
-.copa .c0{fill:#2f8a4a}.copa .c1{fill:#26763e}.copa .c2{fill:#1d6334}
-.tronco,.nada{fill:#8a5a2b}.rm{stroke:#8a5a2b}
-.sv{stroke:#f97316;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--sale)}
-.sv.ya,.arte .sv{stroke-dashoffset:0}
-.flores{fill:#fdba4d}
-.br circle{fill:#fffbeb;stroke:#8a5a2b;stroke-width:4;transition:fill .3s,stroke .3s}
-.br text{font:700 19px "Libre Franklin",sans-serif;text-anchor:middle;fill:#5b3a1c}
-.br.ya circle{fill:#fdba4d;stroke:#c2410c}
-.br{transition:scale .4s var(--resorte)}.br.va{scale:1.4}
-.br.va circle{fill:#c2410c}.br.va text{fill:#fff}
+.globo{fill:#fffefa;stroke:#1c1917;stroke-width:5;stroke-linejoin:round}
+.linea{stroke:#1c1917;stroke-width:5}
+.hilo{fill:none;stroke:#1c1917;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.hilo.ya{stroke:#e2410c;stroke-width:8;stroke-dasharray:1 1;stroke-dashoffset:var(--va,0);transition:stroke-dashoffset 1.2s cubic-bezier(.4,.1,.2,1)}
+.arte .hilo.ya{stroke-dashoffset:1}
+.guia{stroke:#1c1917;stroke-width:2.5}
+.pto circle{fill:#1c1917;stroke:#1c1917;stroke-width:4;transition:fill .3s}
+.pto text{font:800 20px "Libre Franklin",sans-serif;text-anchor:middle;fill:#fffefa}
+.pto{transition:scale .4s var(--resorte)}
+.pto.ya circle{fill:#c2360a}
+.pto.va{scale:1.35}
+.arte .pto,.arte .guia{display:none}
 @media (min-width:48rem){
-[data-t=problema] .nodo[data-r="0"],[data-t=problema] .nodo[data-r="1"]{color:#fff3da}
-[data-t=problema] .nodo:not([data-r="0"]):not([data-r="1"]).va .rama{color:#b4410a}
-[data-t=problema] .nodo.va[data-r="0"] .rama,[data-t=problema] .nodo.va[data-r="1"] .rama{color:#ffc27a}
+[data-t=problema] .rama{font-weight:900;font-size:1.75em}
+[data-t=problema] .nodo ul{margin-top:.15em;font-weight:500}
+[data-t=problema] .nodo.va .rama{color:#a5310a}
 }
-.tapa[data-t=problema]:not(.abierta){--pag:#14532d;color:#fff}
-[data-t=problema] .hojita{border:2px solid #d9cba3;border-left:.8rem solid #15703a}
+[data-t=problema] .hojita{border:3px solid #1c1917}
 
 /* ---------- Teléfono: el dibujo va de lado a lado, y las ramas quedan abajo como botones ---------- */
 @media (max-width:47.99rem){
 [data-t=saldado] .tapa-sola{display:inline}
-[data-t=saldado] .hoja .moneda,[data-t=jade] .hoja .fichasJ{display:none}
+[data-t=saldado] .hoja .moneda{display:none}
 [data-t=ambientes] .escena>svg{background:#fff}
-[data-t=jade] .escena>svg{height:19rem;border:solid #e9b44a;border-width:3px 0}
+[data-t=jade] .escena>svg{height:auto;aspect-ratio:16/9;border:solid #e9b44a;border-width:3px 0}
+[data-t=jade] .dragonV{display:none}
+[data-t=problema] .escena>svg{height:auto;aspect-ratio:904/366}
+[data-t=problema] .guia{display:none}[data-t=problema] .pto{scale:1.7}[data-t=problema] .pto.va{scale:2.3}
 [data-t=trama] .hoja .bobina{display:none}
 }
 @media (min-width:48rem) and (max-width:74.99rem){[data-t=trama] .nodos{font-size:clamp(.75rem,1.6cqi,1rem)}}

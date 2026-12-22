@@ -99,6 +99,7 @@ function armar(id) {
           el('button', { type: 'button', class: 'vista', 'data-v': 'codigo', 'aria-pressed': 'false' }, 'Código')),
         el('a', { class: 'btn', 'data-de': 'codigo', hidden: '', href: 'codigo/visor.html?m=' + id }, 'Pantalla completa')] : []),
         el('a', { class: 'btn va', href: m.sitio }, m.boton || 'Abrir ' + m.nombre))),
+    el('p', { class: 'guia-c', 'data-de': 'codigo', hidden: '' }, 'Entrá a una caja para ver lo que tiene adentro y tocá una pieza para leer qué hace y con quién se conecta. Si preferís que te lleve de la mano, apretá ', el('b', {}, 'Empezar el recorrido'), el('span', { class: 'en-celu' }, ', que está en Información'), '.'),
     el('div', { class: 'plano', 'data-de': 'codigo', hidden: '' }),
     el('div', { class: 'mapa', 'data-de': 'hace' }, el('div', { class: 'escena' }, dibujo, nodos), ficha));
   main.append(h);

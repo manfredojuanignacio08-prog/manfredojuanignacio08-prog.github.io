@@ -218,37 +218,40 @@ window.MAPAS = {
   },
   'ecosmart': {
     nombre: 'EcoSmart', sitio: 'https://github.com/manfredojuanignacio08-prog/Proyecto-Final-Reciclaje-y-Recoleccion-Inteligente', boton: 'Ver el repositorio',
-    que: 'Un tacho que reconoce el residuo, lo manda al contenedor correcto y mide cuánto se llenó.',
-    codigo: 'Cómo está armado el código: el programa de la placa, una API en Python y un tablero web.',
+    que: 'Un tacho que reconoce el residuo, pone debajo el contenedor que corresponde y mide cuánto se llenó.',
+    codigo: 'El sistema completo: qué va conectado a cada pin, el programa de la placa, la API en Python, la base de datos y el tablero web.',
     ramas: [
       ['Reconocer', [
-        ['Metal', 'Lo detecta un sensor inductivo.'],
-        ['Orgánico', 'Cambia la humedad o la temperatura dentro de la cámara.'],
+        ['Hay algo', 'Un sensor infrarrojo ve que alguien tiró un residuo y arranca todo.'],
+        ['Metal', 'Un sensor inductivo lo confirma si lo ve más de 200 milésimas de segundo.'],
+        ['Orgánico', 'La humedad cambia 3 puntos o la temperatura 1 °C dentro de la cámara.'],
         ['Resto', 'Todo lo que no es ni metal ni orgánico.']
       ]],
       ['Clasificar', [
-        ['Motor paso a paso', 'Mueve el eje hasta el contenedor que corresponde.'],
-        ['Compuerta', 'Un servo la abre y deja caer el residuo.'],
-        ['Punto de partida', 'Al arrancar busca un tope para saber dónde está.']
+        ['La base se corre', 'Un motor de impresora mueve los tres tachos y deja el correcto debajo.'],
+        ['Compuerta', 'Un servo la abre un cuarto de segundo y el residuo cae.'],
+        ['Punto cero', 'Al encender busca un tope para saber dónde quedó la base.']
       ]],
       ['Medir', [
-        ['Balanza', 'Una celda de carga pesa lo que entra.'],
-        ['Llenado', 'Calcula el porcentaje de cada contenedor.']
+        ['Tres balanzas', 'Cada tacho tiene su celda de carga.'],
+        ['Antes y después', 'Pesa dos veces y resta: así sabe cuánto entró.'],
+        ['Llenado', 'Calcula el porcentaje sobre 1 kilo por tacho.']
       ]],
       ['Avisar', [
-        ['Luces', 'Tiras de LED muestran qué está pasando.'],
-        ['Sonido', 'Suena cuando un contenedor se acerca al límite.']
+        ['Luces', 'Ocho LED cambian de color en cada paso.'],
+        ['Sonido', 'Suena si un tacho pasa la mitad de su capacidad.']
       ]],
       ['Tablero web', [
-        ['Tachos en vivo', 'Barras con el llenado y el peso.'],
-        ['Historial', 'Un gráfico con los últimos días.'],
-        ['Ajustes', 'Posiciones, velocidades y límites, sin tocar la placa.'],
+        ['Tachos en vivo', 'El nivel sube apenas cae un residuo.'],
+        ['Últimos depósitos', 'Una tabla con la fecha, el material y los gramos.'],
+        ['Historial', 'Un gráfico con los gramos de cada día.'],
         ['Se instala', 'Se agrega al celular como una app.']
       ]],
       ['Conectar', [
-        ['Por WiFi', 'La placa manda cada depósito a la API.'],
-        ['Si falla, reintenta', 'Vuelve a mandar el depósito cuando la red no responde.'],
-        ['Base propia', 'Todo queda en un archivo SQLite.']
+        ['Por WiFi', 'La placa manda cada depósito a una API en Python.'],
+        ['Si falla, reintenta', 'Prueba tres veces. Si no hay caso, lo guarda y lo manda después.'],
+        ['Ajustes a distancia', 'Cada 5 segundos relee velocidad, posiciones y límites, sin reiniciar.'],
+        ['Sin computadora', 'Otra versión del programa entrega la página desde la misma placa.']
       ]]
     ]
   },
